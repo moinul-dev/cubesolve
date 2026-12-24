@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CubeSolve — Rubik's Cube Solver &amp; 2×2–9×9 Cube App</title>
+<meta name="description" content="Paint your real 3x3 cube's colours and get a step-by-step solution in 22 moves or less. Plus a free virtual cube for 2x2 to 9x9. Works offline, installable as an app.">
+<meta name="theme-color" content="#0b0f1a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CubeSolve">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="CubeSolve home">
+    <img src="icons/icon-192.png" alt="" width="40" height="40">
+    <span class="brand-text">Cube<em>Solve</em></span>
+  </a>
+  <div class="topbar-actions">
+    <span id="solver-status" class="status-pill" title="Solver engine status">Solver: preparing…</span>
+    <button id="install-btn" class="btn btn-ghost" hidden>Install app</button>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Solve your cube.<br><span class="grad">Paint it. Follow the moves. Done.</span></h1>
+  <p>Copy your real 3×3 cube's colours into the app and get a step-by-step
+     solution — usually under 22 moves. Then play and practise on virtual
+     cubes from 2×2 all the way to 9×9. Free, no sign-up, works offline.</p>
+  <div class="hero-badges">
+    <span>3×3 solver</span><span>2×2 – 9×9 play</span><span>Step-by-step playback</span><span>Offline PWA</span>
+  </div>
+</section>
+
+<nav class="tabs" role="tablist" aria-label="Main sections">
+  <button role="tab" id="tab-solve" aria-selected="true" data-tab="solve" aria-label="Solve my cube">Solve</button>
+  <button role="tab" id="tab-play" aria-selected="false" data-tab="play" aria-label="Play 2 by 2 to 9 by 9">Play 2×2–9×9</button>
+  <button role="tab" id="tab-learn" aria-selected="false" data-tab="learn">Learn</button>
+  <button role="tab" id="tab-help" aria-selected="false" data-tab="help" aria-label="How it works">Help</button>
+</nav>
+
+<main>
+  <!-- ============ SOLVE ============ -->
+  <section id="panel-solve" class="panel" role="tabpanel" aria-labelledby="tab-solve">
+    <div class="solve-grid">
+      <div class="card">
+        <h2>1 · Paint your cube</h2>
+        <p class="hint">Hold your cube with the <strong>white centre on top</strong> and the
+          <strong>green centre facing you</strong>. Pick a colour, then tap stickers to paint them.
+          Centres never move, so they are already fixed for you.</p>
+
+        <div id="palette" class="palette" role="radiogroup" aria-label="Colour palette"></div>
+
+        <div id="paint-net" class="paint-net" aria-label="Cube net. Tap a sticker to paint it."></div>
+
+        <div class="row wrap">
+          <button id="btn-solved-fill" class="btn btn-soft">Fill solved</button>
+          <button id="btn-clear" class="btn btn-soft">Clear</button>
+          <button id="btn-demo" class="btn btn-soft">Demo scramble</button>
+          <label class="scheme-label">Colour scheme
+            <select id="scheme-select" aria-label="Cube colour scheme">
+              <option value="red-right">Red on right (most cubes)</option>
+              <option value="orange-right">Orange on right</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="row wrap">
+          <button id="btn-scan" class="btn btn-soft">📷 Scan with camera</button>
+          <button id="btn-share" class="btn btn-soft">Copy share link</button>
+          <span id="share-note" class="hint"></span>
+        </div>
+        <form id="scramble-form" class="row">
+          <input id="scramble-input" type="text" placeholder="Or type a scramble, e.g. R U R' U' F2" autocomplete="off" spellcheck="false" aria-label="Scramble notation">
+          <button class="btn btn-soft" type="submit">Fill from scramble</button>
+        </form>
+        <p class="hint">Keyboard: <code>1</code>–<code>6</code> or <code>W Y R O B G</code> paint the
+          focused sticker and move on, arrow keys move between stickers, <code>Delete</code> erases.
+          You can also tap stickers on the 3D cube, or drag across the net to paint.</p>
+
+        <div id="paint-message" class="message" aria-live="polite"></div>
+
+        <button id="btn-solve" class="btn btn-primary btn-big">Solve my cube</button>
+        <p class="fineprint">The solver finds a short solution (22 moves or less) on your
+          device — nothing is uploaded.</p>
+      </div>
+
+      <div class="card" id="solution-card">
+        <h2>2 · Follow the moves</h2>
+        <div id="solution-empty">
+          <canvas id="preview-canvas" class="cube-canvas" width="520" height="420" aria-label="Preview of your painted cube"></canvas>
+          <p class="hint center">This is your painted cube (white top, green front, red right).
+            Drag to look around, tap a sticker to paint it. Press <strong>Solve my cube</strong>
+            and the steps will appear here.</p>
+          <div class="row center"><button id="btn-preview-back" class="btn btn-soft">See the back</button></div>
+        </div>
+        <div id="solution-body" hidden>
+          <p class="orientation">Keep holding the cube the same way the whole time:
+            <strong>white centre up, green centre front</strong>. Never rotate the whole cube —
+            only turn the face named in each move.</p>
+          <div class="current-move">
+            <div id="current-move-letter">–</div>
+            <div>
+              <div id="current-move-desc">Ready</div>
+              <div id="current-move-count" class="hint"></div>
+            </div>
+          </div>
+          <canvas id="solution-canvas" class="cube-canvas" width="520" height="420" aria-label="Solution playback cube"></canvas>
+          <canvas id="solution-net" class="net-canvas" width="520" height="240" aria-label="Solution playback net view"></canvas>
+          <div class="progress"><div id="progress-bar"></div></div>
+          <div class="row center">
+            <button id="btn-back" class="btn btn-soft">← Back</button>
+            <button id="btn-play" class="btn btn-primary">▶ Play</button>
+            <button id="btn-next" class="btn btn-soft">Next →</button>
+            <button id="btn-restart" class="btn btn-soft">Restart</button>
+          </div>
+          <div id="moves-list" class="moves-list" aria-label="Solution moves"></div>
+          <div class="row wrap">
+            <button id="btn-follow" class="btn btn-primary">Follow mode (big moves)</button>
+            <label class="scheme-label">Play speed
+              <select id="speed-select" aria-label="Playback speed">
+                <option value="1700">Slow</option>
+                <option value="1100" selected>Normal</option>
+                <option value="700">Fast</option>
+                <option value="420">Very fast</option>
+              </select>
+            </label>
+            <button id="btn-solution-back" class="btn btn-soft">See the back</button>
+          </div>
+          <div class="row wrap">
+            <button id="btn-copy" class="btn btn-soft">Copy solution</button>
+            <span id="copy-note" class="hint"></span>
+          </div>
+          <div id="solved-banner" class="message success" hidden>🎉 Solved! That is exactly what your real cube should look like now.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section id="panel-play" class="panel" role="tabpanel" aria-labelledby="tab-play" hidden>
+    <div class="card">
+      <div class="play-head">
+        <h2>Virtual cube</h2>
+        <div id="size-picker" class="size-picker" role="radiogroup" aria-label="Cube size"></div>
+      </div>
+      <p class="hint">Drag the cube to look around. Scramble it, then solve it yourself —
+        the timer starts on your first move. Honest note: the automatic solver is for
+        <strong>3×3</strong>; bigger cubes here are for play, scramble and practice.</p>
+
+      <div class="play-grid">
+        <div>
+          <canvas id="play-canvas" class="cube-canvas big" width="640" height="560" aria-label="Virtual cube. Drag to rotate the view."></canvas>
+          <canvas id="play-net" class="net-canvas" width="640" height="300" aria-label="Virtual cube net view" hidden></canvas>
+          <div class="row center wrap">
+            <button id="btn-view" class="btn btn-soft">Show net view</button>
+            <button id="btn-view-reset" class="btn btn-soft">Reset view</button>
+          </div>
+        </div>
+        <div class="play-controls">
+          <div class="stats">
+            <div><span id="stat-time">0.00</span><label>seconds</label></div>
+            <div><span id="stat-moves">0</span><label>moves</label></div>
+            <div><span id="stat-best">—</span><label>best (this size)</label></div>
+            <div><span id="stat-ao5">—</span><label>average of 5</label></div>
+            <div><span id="stat-solves">0</span><label>solves</label></div>
+          </div>
+          <div id="play-message" class="message" aria-live="polite"></div>
+          <div class="row wrap">
+            <button id="btn-scramble" class="btn btn-primary">Scramble</button>
+            <button id="btn-undo" class="btn btn-soft">Undo</button>
+            <button id="btn-reset" class="btn btn-soft">Reset</button>
+          </div>
+          <p id="scramble-text" class="scramble-text" hidden></p>
+          <div class="row wrap">
+            <button id="btn-play-solve" class="btn btn-soft">Solve this cube (2×2 / 3×3)</button>
+            <button id="btn-clear-stats" class="btn btn-soft">Clear stats</button>
+          </div>
+          <div id="play-solution" hidden>
+            <p class="hint" id="play-solution-text"></p>
+            <div class="row wrap">
+              <button id="btn-play-solution-next" class="btn btn-primary">Apply next move</button>
+              <button id="btn-play-solution-all" class="btn btn-soft">Apply all</button>
+            </div>
+          </div>
+
+          <h3>Turn a face</h3>
+          <div class="row wrap" role="radiogroup" aria-label="Turn direction">
+            <button class="btn btn-soft mod-btn" data-mod="" aria-checked="true">Clockwise</button>
+            <button class="btn btn-soft mod-btn" data-mod="'" aria-checked="false">Counter ↺</button>
+            <button class="btn btn-soft mod-btn" data-mod="2" aria-checked="false">Half turn 2</button>
+          </div>
+          <label class="scheme-label">Layer
+            <select id="layer-select" aria-label="Which layer to turn"></select>
+          </label>
+          <div id="face-buttons" class="face-buttons"></div>
+          <p class="hint">Keyboard: U R F D L B (hold Shift for counter-clockwise).</p>
+
+          <h3>Enter moves</h3>
+          <form id="notation-form" class="row">
+            <input id="notation-input" type="text" placeholder="e.g. R U R' U'  ·  3Rw2  ·  x y" autocomplete="off" spellcheck="false">
+            <button class="btn btn-soft" type="submit">Apply</button>
+          </form>
+          <p class="hint">Notation: face letters U R F D L B, <code>'</code> counter-clockwise,
+            <code>2</code> half turn, <code>3R</code> third layer, <code>Rw</code> wide turn,
+            <code>M E S</code> middle slices, <code>x y z</code> whole-cube rotations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ LEARN ============ -->
+  <section id="panel-learn" class="panel" role="tabpanel" aria-labelledby="tab-learn" hidden>
+    <div class="card prose">
+      <h2>Learn to solve it yourself — beginner method in 7 steps</h2>
+      <p>The solver gives you the fastest rescue. This is the classic layer-by-layer
+        method so you can do it with your own hands. It takes most people an evening
+        to learn and about 2–5 minutes per solve at first. Algorithms below are the
+        standard beginner ones, explained in our own words.</p>
+      <ol class="steps">
+        <li><strong>White cross.</strong> Put the white centre on top. Bring the four white
+          edge pieces around it so each edge's other colour matches its side centre
+          (white-green edge above the green centre, and so on). There is no single
+          algorithm — hunt one edge at a time and think about where it needs to go.</li>
+        <li><strong>White corners.</strong> Find a white corner in the bottom layer, turn the
+          bottom so it sits under its home slot, then repeat
+          <code>R' D' R D</code> until it pops in correctly. Do all four corners —
+          the whole white face and the bottom row of every side are now done.</li>
+        <li><strong>Middle layer edges.</strong> Flip the cube over (white now on the bottom).
+          Find a top-layer edge with no yellow on it. Line its front colour up with the
+          matching centre. If it belongs on the right, do
+          <code>U R U' R' U' F' U F</code>; if on the left, the mirror:
+          <code>U' L' U L U F U' F'</code>. Repeat until the first two layers are complete.</li>
+        <li><strong>Yellow cross.</strong> Look at the top: you will see a dot, an L shape,
+          a line, or a cross. Hold an L with its arms pointing back and left, or a line
+          running left–right, and do <code>F R U R' U' F'</code>. Repeat (re-aiming each
+          time) until you have the yellow cross.</li>
+        <li><strong>Yellow face.</strong> Count yellow corners on top. With exactly one,
+          hold it at the front-left and do the “Sune”: <code>R U R' U R U2 R'</code>.
+          With none or two, do Sune once from a sensible angle and look again.
+          Repeat until the whole top is yellow.</li>
+        <li><strong>Position the last corners.</strong> Turn the top until two corners are
+          already in their correct places (their side colours match). Hold those two at
+          the back and do <code>U R U' L' U R' U' L</code>. If no two corners match,
+          do it once from anywhere and check again.</li>
+        <li><strong>Position the last edges.</strong> If one side is fully solved, hold it at
+          the back and do <code>R U' R U R U R U' R' U' R2</code> (or its mirror
+          <code>R2 U R U R' U' R' U' R' U R'</code> if the edges cycle the other way).
+          Done — you solved a cube!</li>
+      </ol>
+      <p class="hint">Stuck mid-lesson? Paint your cube in the solver tab and use Follow mode
+        to rescue it, then try the lesson again. Everyone does this at first.</p>
+
+      <h2>Notation in 30 seconds</h2>
+      <table class="notation-table">
+        <tr><th>Move</th><th>Meaning</th><th>Move</th><th>Meaning</th></tr>
+        <tr><td><code>U</code></td><td>Up face clockwise</td><td><code>U'</code></td><td>Up face counter-clockwise</td></tr>
+        <tr><td><code>D</code></td><td>Down face clockwise</td><td><code>D2</code></td><td>Down face half turn</td></tr>
+        <tr><td><code>R</code></td><td>Right face — front stickers go up</td><td><code>L</code></td><td>Left face — front stickers go down</td></tr>
+        <tr><td><code>F</code></td><td>Front face clockwise</td><td><code>B</code></td><td>Back face clockwise (as if looking at the back)</td></tr>
+      </table>
+      <p>“Clockwise” always means as if you are looking straight at that face.
+        On big cubes, <code>3R</code> turns the third layer from the right and
+        <code>Rw</code> turns the right two layers together.</p>
+
+      <h2>Pretty patterns (one tap)</h2>
+      <p>Start from a solved cube and tap a pattern — it plays on the virtual 3×3 in
+        the Play tab. Try them on your real cube too; doing the same moves again
+        (or the inverse) brings it back.</p>
+      <div id="pattern-buttons" class="row wrap"></div>
+
+      <h2>Tips that actually help</h2>
+      <ul>
+        <li><strong>Red vs orange</strong> is the classic mix-up when painting or scanning.
+          Compare them side by side under white light; orange is visibly lighter.</li>
+        <li><strong>Scanning:</strong> even, bright light, no flash glare, cube face filling
+          the grid, and always check the detected colours before confirming.</li>
+        <li><strong>Centres are truth.</strong> They never move relative to each other, so
+          they tell you which face is which on any scramble.</li>
+        <li><strong>Next level:</strong> once the beginner method feels easy, learn CFOP
+          (cross, F2L, OLL, PLL) — that is how sub-20-second solves happen. The timer
+          and average-of-5 in the Play tab track your progress.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ HELP ============ -->
+  <section id="panel-help" class="panel" role="tabpanel" aria-labelledby="tab-help" hidden>
+    <div class="card prose">
+      <h2>How to solve your real cube</h2>
+      <ol>
+        <li><strong>Hold it right.</strong> White centre on top, green centre facing you.
+          With most cubes the red centre is then on the right and orange on the left.
+          If yours is the other way round, choose “Orange on right” in the colour-scheme menu.</li>
+        <li><strong>Paint every face.</strong> The net is your cube unfolded: Up in the middle-top,
+          Left–Front–Right–Back across the middle, Down at the bottom. Turn the real cube to look
+          at each face, but always come back to white-top / green-front, and paint each face
+          exactly as you see it (top row of a face is the row touching the white face, except
+          Down, whose top row touches green).</li>
+        <li><strong>Press Solve.</strong> Each colour must appear exactly 9 times. If something
+          is impossible, the app tells you what and why instead of guessing.</li>
+        <li><strong>Follow the moves one by one.</strong> Keep white up and green front the whole
+          time. A letter means turn that face clockwise as if looking straight at it:
+          <strong>U</strong> up, <strong>D</strong> down, <strong>F</strong> front, <strong>B</strong> back,
+          <strong>L</strong> left, <strong>R</strong> right. <strong>R′</strong> is counter-clockwise,
+          <strong>R2</strong> is a half turn. Use Back any time you lose your place.</li>
+      </ol>
+
+      <h2>“Twisted corner” — the famous impossible cube</h2>
+      <p>Videos sometimes show an app “solving” a cube with one twisted corner. The truth:
+        <strong>no sequence of turns can fix a single twisted corner.</strong> Corner twists
+        always come in balanced pairs when you turn a cube normally, so one lone twist means
+        the corner was forced, popped out, or the cube was taken apart. The real fix is
+        physical: gently twist that corner back with your fingers until its colours line up
+        with its neighbours, then paint the cube again. CubeSolve detects this state and tells
+        you, instead of giving moves that can never work. The same applies to a single flipped
+        edge or two swapped pieces — those need a piece popped out and put back correctly.</p>
+
+      <h2>Big cubes (4×4 – 9×9)</h2>
+      <p>The Play tab gives you a full virtual cube up to 9×9 with proper scrambles, slice and
+        wide moves, a timer and move counter — great for practice. Automatic solving is only
+        for 3×3: a 9×9 has about 10<sup>105</sup> possible states and no phone app truly
+        “solves” one from a photo; the viral clips use the colour-input screen for show and
+        solve by hand (reduction method) or with a pre-scrambled cube.</p>
+
+      <h2>Install it as an app</h2>
+      <p>Tap <strong>Install app</strong> at the top (Android/Chrome), or in Safari use
+        Share → “Add to Home Screen”. After the first load everything — solver included —
+        works fully offline.</p>
+
+      <h2>Privacy</h2>
+      <p>Everything runs on your device. No accounts, no uploads, no tracking.</p>
+    </div>
+  </section>
+</main>
+
+
+<div id="scan-modal" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="scan-title">
+  <div class="overlay-card">
+    <h2 id="scan-title">Scan your cube</h2>
+    <p id="scan-instruction" class="hint"></p>
+    <div class="scan-stage">
+      <video id="scan-video" playsinline muted></video>
+      <div class="scan-grid" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div id="scan-detected" class="scan-detected" hidden></div>
+    </div>
+    <p class="hint">Fill the grid with one face, in bright even light. After capturing,
+      tap any wrong sticker to cycle its colour — scanning is a helper, your eyes are the judge.
+      Camera images never leave your device.</p>
+    <div id="scan-message" class="message" aria-live="polite"></div>
+    <div class="row center wrap">
+      <button id="btn-scan-capture" class="btn btn-primary btn-big-inline">Capture face</button>
+      <button id="btn-scan-confirm" class="btn btn-primary btn-big-inline" hidden>Looks right — next face</button>
+      <button id="btn-scan-retake" class="btn btn-soft" hidden>Retake</button>
+      <button id="btn-scan-cancel" class="btn btn-soft">Cancel scan</button>
+    </div>
+  </div>
+</div>
+
+<div id="follow-overlay" class="overlay follow" hidden role="dialog" aria-modal="true" aria-label="Follow mode">
+  <div class="follow-inner">
+    <div class="follow-top">
+      <span id="follow-count"></span>
+      <button id="btn-follow-close" class="btn btn-soft">✕ Close</button>
+    </div>
+    <div id="follow-letter">–</div>
+    <p id="follow-desc"></p>
+    <canvas id="follow-canvas" class="cube-canvas" width="560" height="440" aria-label="Follow mode cube"></canvas>
+    <p class="hint center">White centre up · green centre front — never rotate the whole cube.</p>
+    <div class="follow-controls">
+      <button id="btn-follow-back" class="btn btn-soft follow-btn">← Back</button>
+      <button id="btn-follow-next" class="btn btn-primary follow-btn">Next →</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p><strong>CubeSolve</strong> — an original, free cube solver &amp; trainer.
+     3×3 solving uses the open-source <em>cubejs</em> implementation of Herbert Kociemba's
+     two-phase algorithm (MIT licence, see README). Not affiliated with Rubik's Brand Ltd.</p>
+</footer>
+
+<script src="js/ncube.js"></script>
+<script src="js/validate3.js"></script>
+<script src="js/scan.js"></script>
+<script src="js/cube2.js"></script>
+<script src="js/render.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
