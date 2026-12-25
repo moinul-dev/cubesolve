@@ -1,5 +1,5 @@
 /* CubeSolve service worker: cache-first app shell for full offline use. */
-var CACHE = 'cubesolve-v1';
+var CACHE = 'cubesolve-v2';
 var ASSETS = [
   './',
   'index.html',
@@ -10,6 +10,8 @@ var ASSETS = [
   'js/cube2.js',
   'js/render.js',
   'js/app.js',
+  'js/puzzles.js',
+  'js/upgrade.js',
   'solver-worker.js',
   'vendor/cube.js',
   'vendor/solve.js',

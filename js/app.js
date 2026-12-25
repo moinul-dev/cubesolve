@@ -29,9 +29,16 @@
   });
   function showTab(name) {
     tabs.forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.tab === name)); });
-    ['solve', 'play', 'learn', 'help'].forEach(function (t) { $('panel-' + t).hidden = t !== name; });
+    document.querySelectorAll('main .panel').forEach(function (panel) {
+      panel.hidden = panel.id !== 'panel-' + name;
+    });
     if (name === 'play') drawPlay();
     if (name === 'solve') { drawPreview(); drawSolution(); }
+    if (window.CubeSolveUpgrade && window.CubeSolveUpgrade.onTab) window.CubeSolveUpgrade.onTab(name);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function stickerShape() {
+    return (window.CubeSolveSettings && window.CubeSolveSettings.shape) || 'rounded';
   }
 
   /* ================= solver worker ================= */
@@ -343,7 +350,7 @@
     fitCanvas(canvas);
     CubeRender.drawCube(canvas, cube, {
       yaw: solutionView.yaw, pitch: solutionView.pitch,
-      colorOf: letterToColourCss,
+      colorOf: letterToColourCss, shape: stickerShape(),
       highlightFace: next ? next[0] : null,
       arrow: next ? { face: next[0], suffix: next.slice(1) } : null
     });
@@ -447,7 +454,7 @@
     fitCanvas(canvas);
     CubeRender.drawCube(canvas, solutionCube(), {
       yaw: solutionView.yaw, pitch: solutionView.pitch,
-      colorOf: letterToColourCss,
+      colorOf: letterToColourCss, shape: stickerShape(),
       highlightFace: next ? next[0] : null,
       arrow: next ? { face: next[0], suffix: next.slice(1) } : null
     });
@@ -728,11 +735,11 @@
     if ($('panel-play').hidden) return;
     if (play.showNet) {
       var net = $('play-net'); fitCanvas(net);
-      CubeRender.drawNet(net, play.cube, { colorOf: letterToColourCss });
+      CubeRender.drawNet(net, play.cube, { colorOf: letterToColourCss, shape: stickerShape() });
     } else {
       var canvas = $('play-canvas'); fitCanvas(canvas);
       CubeRender.drawCube(canvas, play.cube, {
-        yaw: play.view.yaw, pitch: play.view.pitch, colorOf: letterToColourCss
+        yaw: play.view.yaw, pitch: play.view.pitch, colorOf: letterToColourCss, shape: stickerShape()
       });
     }
   }
@@ -1168,6 +1175,19 @@
       navigator.serviceWorker.register('sw.js').catch(function () { /* offline is a bonus */ });
     });
   }
+
+  /* ================= public API for upgrade.js ================= */
+  window.CubeSolveApp = {
+    showTab: showTab, COLOURS: COLOURS, FACE_ORDER: FACE_ORDER, FACE_LABEL: FACE_LABEL,
+    paint: paint, centreColour: centreColour, colourToLetter: colourToLetter,
+    letterToColourCss: letterToColourCss, renderPaint: renderPaint,
+    selectColour: selectColour, getSelectedColour: function () { return selectedColour; },
+    setPlaySize: setPlaySize, getPlay: function () { return play; },
+    drawPlay: drawPlay, drawPreview: drawPreview, solveFacelets: solveFacelets,
+    showPlayMessage: showPlayMessage, updatePlayStats: updatePlayStats,
+    applyPlayMove: applyPlayMove, stickerShape: stickerShape,
+    redrawAll: function () { drawPreview(); drawSolution(); drawPlay(); renderPaint(); }
+  };
 
   /* ================= init ================= */
   selectColour('white');

@@ -130,3 +130,15 @@ public pages/listings; design/text/assets are our own.
   Copyright (c) 2013–2017 Petri Lehtinen, (c) 2018 Ludovic Fernandez.
 - All other code, design, text and icons are original to this project.
 - Not affiliated with Rubik's Brand Ltd / Spin Master.
+
+
+## v2 upgrade (2026-12-25)
+Puzzle picker home (15 puzzles, Solve/Play badges, bottom nav on mobile).
+Real solvers: 3x3 (Kociemba), 2x2, Pyraminx, Skewb, Ivy — new geometric
+puzzle engine in js/puzzles.js, bidirectional BFS; tests/test-puzzles.js
+(100 random scrambles each: Pyraminx max 9, Skewb max 10, Ivy max 7 moves).
+Play-only (no fake solver): 4x4-9x9, Dino, Kilominx, Tower 2x2x3,
+Mirror look, Gear (simplified turns). Face-by-face painting with counts,
+step lessons with progress, patterns incl. flags + create-own, customize
+sticker shape/theme/background, pro timer (inspection, hold-to-start,
+Mo3/Ao5/Ao12/Ao50/Ao100, per-puzzle history). All persisted locally.

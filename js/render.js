@@ -70,7 +70,7 @@
       // Inset toward centroid for the sticker gap look.
       var gx = pts.reduce(function (a, p) { return a + p[0]; }, 0) / 4;
       var gy = pts.reduce(function (a, p) { return a + p[1]; }, 0) / 4;
-      var inset = n >= 7 ? 0.10 : 0.07;
+      var inset = opts.shape === 'square' ? 0.02 : opts.shape === 'circle' ? 0.16 : (n >= 7 ? 0.10 : 0.07);
       pts = pts.map(function (p) {
         return [p[0] + (gx - p[0]) * inset, p[1] + (gy - p[1]) * inset];
       });
@@ -85,11 +85,24 @@
     quads.sort(function (a, b) { return a.depth - b.depth; });
     canvas._quads = quads; // for tap-to-paint hit testing
     quads.forEach(function (q) {
+      var gx2 = q.pts.reduce(function (a, p) { return a + p[0]; }, 0) / 4;
+      var gy2 = q.pts.reduce(function (a, p) { return a + p[1]; }, 0) / 4;
       ctx.beginPath();
-      q.pts.forEach(function (p, i) { i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); });
-      ctx.closePath();
+      if (opts.shape === 'circle' || opts.shape === 'hollow') {
+        var rr = Math.min.apply(null, q.pts.map(function (p) {
+          return Math.hypot(p[0] - gx2, p[1] - gy2);
+        })) * 0.92;
+        ctx.arc(gx2, gy2, Math.max(2, rr), 0, Math.PI * 2);
+      } else {
+        q.pts.forEach(function (p, i) { i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); });
+        ctx.closePath();
+      }
       ctx.fillStyle = shadeColor(q.color, q.shade);
-      ctx.fill();
+      if (opts.shape === 'hollow') {
+        ctx.strokeStyle = shadeColor(q.color, q.shade);
+        ctx.lineWidth = Math.max(3, W / 90);
+        ctx.stroke();
+      } else ctx.fill();
       ctx.lineJoin = 'round';
       ctx.strokeStyle = q.highlight ? '#ffffff' : 'rgba(10,12,20,0.85)';
       ctx.lineWidth = q.highlight ? Math.max(2, W / 160) : Math.max(1, W / 320);
@@ -199,8 +212,17 @@
         var x = ox + (base[0] * n + c) * cell;
         var y = oy + (base[1] * n + r) * cell;
         ctx.fillStyle = opts.colorOf(grid[r][c]);
-        roundRect(ctx, x + gap / 2, y + gap / 2, cell - gap, cell - gap, cell * 0.16);
-        ctx.fill();
+        if (opts.shape === 'circle' || opts.shape === 'hollow') {
+          ctx.beginPath();
+          ctx.arc(x + cell / 2, y + cell / 2, (cell - gap) / 2, 0, Math.PI * 2);
+          if (opts.shape === 'hollow') {
+            ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = Math.max(2, cell * 0.14); ctx.stroke();
+          } else ctx.fill();
+        } else {
+          roundRect(ctx, x + gap / 2, y + gap / 2, cell - gap, cell - gap,
+            opts.shape === 'square' ? cell * 0.03 : cell * 0.16);
+          ctx.fill();
+        }
         if (opts.highlightFace === face) {
           ctx.strokeStyle = 'rgba(255,255,255,0.9)';
           ctx.lineWidth = Math.max(1.5, cell * 0.07);
