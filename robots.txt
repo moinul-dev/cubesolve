@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cubesolve-01p.pages.dev/sitemap.xml

@@ -4,7 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CubeSolve — Cube Solver, Pyraminx, Skewb, Ivy &amp; 2×2–9×9 Puzzles</title>
-<meta name="description" content="Solve your 3x3, 2x2, Pyraminx, Skewb and Ivy cube step by step. Play 4x4 to 9x9, Dino, Kilominx and more, with timer, patterns and lessons. Free, offline, installable.">
+<meta name="description" content="Free cube solver for 3x3, 2x2, Pyraminx, Skewb and Ivy — paint or scan your cube, follow step-by-step moves, plus timer, patterns and lessons. Works offline.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Moinul Studio">
+<link rel="canonical" href="https://cubesolve-01p.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CubeSolve">
+<meta property="og:title" content="CubeSolve — Free Cube Solver for 3x3, 2x2, Pyraminx, Skewb &amp; Ivy">
+<meta property="og:description" content="Paint or scan your cube and follow the moves one by one. 5 real solvers, 15 puzzles, pro timer, patterns and lessons. Free, no sign-up, works offline.">
+<meta property="og:url" content="https://cubesolve-01p.pages.dev/">
+<meta property="og:image" content="https://cubesolve-01p.pages.dev/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CubeSolve — paint it, follow the moves, done">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CubeSolve — Free Cube Solver for 3x3, 2x2, Pyraminx, Skewb &amp; Ivy">
+<meta name="twitter:description" content="Paint or scan your cube and follow the moves one by one. Free, no sign-up, works offline.">
+<meta name="twitter:image" content="https://cubesolve-01p.pages.dev/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "CubeSolve",
+  "url": "https://cubesolve-01p.pages.dev/",
+  "description": "Free cube solver for 3x3, 2x2, Pyraminx, Skewb and Ivy cubes with step-by-step moves, camera scan, timer, patterns and lessons. Works offline, no account needed.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "image": "https://cubesolve-01p.pages.dev/og-image.png",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Organization", "name": "Moinul Studio", "url": "https://moinul-studio.pages.dev/" },
+  "featureList": ["3x3 cube solver with camera scan", "2x2, Pyraminx, Skewb and Ivy solvers", "Playable 4x4 to 9x9 and other puzzles", "Speedcubing timer with averages", "Cube patterns and beginner lessons", "Offline installable app, no account, no ads"]
+}
+</script>
 <meta name="theme-color" content="#0b0f1a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon-64.png" sizes="64x64" type="image/png">
@@ -17,7 +50,7 @@
 <body>
 <header class="topbar">
   <a class="brand" href="#" aria-label="CubeSolve home">
-    <img src="icons/icon-192.png" alt="" width="40" height="40">
+    <img src="icons/icon-192.png" alt="CubeSolve logo" width="40" height="40">
     <span class="brand-text">Cube<em>Solve</em></span>
   </a>
   <div class="topbar-actions">
@@ -571,9 +604,21 @@
   </div>
 </div>
 
-<footer>
-  <p><strong>CubeSolve</strong> — an original, free cube solver &amp; trainer.
-     3×3 solving uses the open-source <em>cubejs</em> implementation of Herbert Kociemba's
+<footer id="site-footer">
+  <p><strong>CubeSolve</strong> — a free online cube solver and trainer. Paint or scan
+     your 3×3, 2×2, Pyraminx, Skewb or Ivy cube and follow the solution move by move,
+     play bigger puzzles from 4×4 to 9×9, practise with the speedcubing timer, and
+     learn beginner methods and patterns. No account, no ads, and it keeps working
+     offline once installed.</p>
+  <nav class="footer-nav" aria-label="CubeSolve sections">
+    <a href="/?tab=solve">Cube solver</a>
+    <a href="/?tab=play">Play puzzles</a>
+    <a href="/?tab=timer">Timer</a>
+    <a href="/?tab=learn">Learn to solve</a>
+    <a href="/?tab=patterns">Patterns</a>
+    <a href="/privacy">Privacy policy</a>
+  </nav>
+  <p>3×3 solving uses the open-source <em>cubejs</em> implementation of Herbert Kociemba's
      two-phase algorithm (MIT licence, see README). Not affiliated with Rubik's Brand Ltd.</p>
 </footer>
 
