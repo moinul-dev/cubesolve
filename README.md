@@ -1,6 +1,14 @@
 # CubeSolve — Rubik's Cube Solver & 2×2–9×9 Cube App
 
-**Live:** https://cubesolve-01p.pages.dev
+## ⬇️ Download the Android app (APK)
+
+### 👉 [**Download CubeSolve-1.2.apk**](https://github.com/moinul-dev/cubesolve/releases/latest/download/CubeSolve-1.2.apk) 👈
+
+Tap the link above, then open the downloaded file on your Android phone to install.
+If Android asks, allow **“Install from this source”**. All versions are on the
+[**Releases page**](https://github.com/moinul-dev/cubesolve/releases).
+
+**Live website:** https://cubesolve-01p.pages.dev
 
 An original, free, installable web app (PWA) built for Moinul. Paint or scan a
 real 3×3 cube, get a short step-by-step solution, and play/practise on virtual
