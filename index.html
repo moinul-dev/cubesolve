@@ -7,38 +7,39 @@
 <meta name="description" content="Free cube solver for 3x3, 2x2, Pyraminx, Skewb and Ivy — paint or scan your cube, follow step-by-step moves, plus timer, patterns and lessons. Works offline.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Moinul Studio">
-<link rel="canonical" href="https://cubesolve-01p.pages.dev/">
+<link rel="canonical" href="https://cubesolve.moinulstudio.xyz/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CubeSolve">
 <meta property="og:title" content="CubeSolve — Free Cube Solver for 3x3, 2x2, Pyraminx, Skewb &amp; Ivy">
 <meta property="og:description" content="Paint or scan your cube and follow the moves one by one. 5 real solvers, 15 puzzles, pro timer, patterns and lessons. Free, no sign-up, works offline.">
-<meta property="og:url" content="https://cubesolve-01p.pages.dev/">
-<meta property="og:image" content="https://cubesolve-01p.pages.dev/og-image.png">
+<meta property="og:url" content="https://cubesolve.moinulstudio.xyz/">
+<meta property="og:image" content="https://cubesolve.moinulstudio.xyz/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="CubeSolve — paint it, follow the moves, done">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="CubeSolve — Free Cube Solver for 3x3, 2x2, Pyraminx, Skewb &amp; Ivy">
 <meta name="twitter:description" content="Paint or scan your cube and follow the moves one by one. Free, no sign-up, works offline.">
-<meta name="twitter:image" content="https://cubesolve-01p.pages.dev/og-image.png">
+<meta name="twitter:image" content="https://cubesolve.moinulstudio.xyz/og-image.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "CubeSolve",
-  "url": "https://cubesolve-01p.pages.dev/",
+  "url": "https://cubesolve.moinulstudio.xyz/",
   "description": "Free cube solver for 3x3, 2x2, Pyraminx, Skewb and Ivy cubes with step-by-step moves, camera scan, timer, patterns and lessons. Works offline, no account needed.",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Any (web browser)",
   "browserRequirements": "Requires JavaScript",
   "inLanguage": "en",
-  "image": "https://cubesolve-01p.pages.dev/og-image.png",
+  "image": "https://cubesolve.moinulstudio.xyz/og-image.png",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "author": { "@type": "Organization", "name": "Moinul Studio", "url": "https://moinul-studio.pages.dev/" },
+  "author": { "@type": "Organization", "name": "Moinul Studio", "url": "https://moinulstudio.xyz/" },
   "featureList": ["3x3 cube solver with camera scan", "2x2, Pyraminx, Skewb and Ivy solvers", "Playable 4x4 to 9x9 and other puzzles", "Speedcubing timer with averages", "Cube patterns and beginner lessons", "Offline installable app, no account, no ads"]
 }
 </script>
-<meta name="theme-color" content="#0b0f1a">
+<meta name="theme-color" content="#fff3d6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -46,6 +47,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="CubeSolve">
 <link rel="stylesheet" href="css/styles.css">
+<script>(function(){try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();</script>
 </head>
 <body>
 <header class="topbar">
@@ -54,8 +56,8 @@
     <span class="brand-text">Cube<em>Solve</em></span>
   </a>
   <div class="topbar-actions">
-    <span id="solver-status" class="status-pill" title="Solver engine status">Solver: preparing…</span>
-    <a id="download-apk-btn" class="btn btn-primary" href="https://github.com/moinul-dev/cubesolve/releases/latest/download/CubeSolve-1.2.apk">⬇ Download APK</a>
+    <span id="solver-status" class="status-tag" title="Solver engine status">Solver: preparing…</span>
+    <a id="download-apk-btn" class="btn btn-primary" href="https://github.com/moinul-dev/cubesolve/releases/latest/download/CubeSolve-1.2.apk">Download APK</a>
     <button id="install-btn" class="btn btn-ghost" hidden>Install app</button>
   </div>
 </header>
@@ -65,16 +67,16 @@
   <p>Pick your puzzle below. Paint your real cube's colours and follow the
      moves one by one — 3×3, 2×2, Pyraminx, Skewb and Ivy all solve here.
      Plus timer, patterns and lessons. Free, no sign-up, works offline.</p>
-  <div class="hero-badges">
+  <div class="hero-facts">
     <span>5 real solvers</span><span>15 puzzles</span><span>Timer + records</span><span>Offline app</span>
   </div>
 </section>
 
 <nav class="tabs" role="tablist" aria-label="Main sections">
-  <button role="tab" id="tab-home" aria-selected="true" data-tab="home">🧩 Puzzles</button>
+  <button role="tab" id="tab-home" aria-selected="true" data-tab="home">Puzzles</button>
   <button role="tab" id="tab-solve" aria-selected="false" data-tab="solve" aria-label="Solve my cube">Solve</button>
   <button role="tab" id="tab-play" aria-selected="false" data-tab="play" aria-label="Play 2 by 2 to 9 by 9">Play</button>
-  <button role="tab" id="tab-timer" aria-selected="false" data-tab="timer">⏱ Timer</button>
+  <button role="tab" id="tab-timer" aria-selected="false" data-tab="timer">Timer</button>
   <button role="tab" id="tab-learn" aria-selected="false" data-tab="learn">Learn</button>
   <button role="tab" id="tab-patterns" aria-selected="false" data-tab="patterns">Patterns</button>
   <button role="tab" id="tab-more" aria-selected="false" data-tab="more">More</button>
@@ -85,13 +87,13 @@
   <!-- ============ HOME / PUZZLE PICKER ============ -->
   <section id="panel-home" class="panel" role="tabpanel" aria-labelledby="tab-home">
     <div id="first-hint" class="message info show" hidden>
-      👋 New here? Tap <strong>3×3 Cube</strong>, paint your cube's colours, then tap
+      New here? Tap <strong>3×3 Cube</strong>, paint your cube's colours, then tap
       <strong>Solve</strong> and follow the moves. Everything works offline.
       <button id="hint-dismiss" class="btn btn-soft btn-small">Got it</button>
     </div>
     <div class="card">
       <h2>Choose your puzzle</h2>
-      <p class="hint"><strong>Solve</strong> = paint your real puzzle and get step-by-step moves.
+      <p class="hint hn-1"><strong>Solve</strong> = paint your real puzzle and get step-by-step moves.
         <strong>Play</strong> = virtual puzzle to scramble and practise (no automatic solver — we never fake one).</p>
       <div id="puzzle-grid" class="puzzle-grid"></div>
     </div>
@@ -100,20 +102,20 @@
   <!-- ============ GENERIC PUZZLE (pyraminx/skewb/ivy/dino/kilominx/tower/2x2) ============ -->
   <section id="panel-puzzle" class="panel" role="tabpanel" hidden>
     <div class="card">
-      <div class="row wrap" style="margin-top:0">
-        <button id="pz-back" class="btn btn-soft">← All puzzles</button>
+      <div class="row wrap rw-1" style="margin-top:0">
+        <button id="pz-back" class="btn btn-soft blk-1">← All puzzles</button>
         <h2 id="pz-title" style="margin:0">Puzzle</h2>
-        <span id="pz-badge" class="badge"></span>
+        <span id="pz-badge" class="pz-kind"></span>
       </div>
-      <p id="pz-hint" class="hint"></p>
+      <p id="pz-hint" class="hint hn-2"></p>
       <div class="solve-grid">
         <div>
           <canvas id="pz-canvas" class="cube-canvas big" width="640" height="560" aria-label="Puzzle view. Drag to look around."></canvas>
           <div class="row center wrap">
-            <button id="pz-view-reset" class="btn btn-soft">Reset view</button>
+            <button id="pz-view-reset" class="btn btn-soft blk-2">Reset view</button>
             <button id="pz-scramble" class="btn btn-primary">Scramble</button>
-            <button id="pz-undo" class="btn btn-soft">Undo</button>
-            <button id="pz-reset" class="btn btn-soft">Reset</button>
+            <button id="pz-undo" class="btn btn-soft blk-3">Undo</button>
+            <button id="pz-reset" class="btn btn-soft blk-0">Reset</button>
           </div>
           <div id="pz-message" class="message" aria-live="polite"></div>
           <h3>Turn</h3>
@@ -121,29 +123,29 @@
         </div>
         <div id="pz-solve-box">
           <h3 style="margin-top:0">Solve your real one</h3>
-          <p class="hint" id="pz-paint-hint"></p>
+          <p class="hint hn-0" id="pz-paint-hint"></p>
           <div id="pz-palette" class="palette"></div>
           <div class="row center">
-            <button id="pz-face-prev" class="btn btn-soft">← Previous face</button>
+            <button id="pz-face-prev" class="btn btn-soft blk-1">← Previous face</button>
             <strong id="pz-face-name"></strong>
-            <button id="pz-face-next" class="btn btn-soft">Next face →</button>
+            <button id="pz-face-next" class="btn btn-soft blk-2">Next face →</button>
           </div>
           <div id="pz-face-svg" class="face-paint"></div>
-          <div class="row wrap">
-            <button id="pz-fill-solved" class="btn btn-soft">Fill solved</button>
-            <button id="pz-demo" class="btn btn-soft">Demo scramble</button>
+          <div class="row wrap rw-2">
+            <button id="pz-fill-solved" class="btn btn-soft blk-3">Fill solved</button>
+            <button id="pz-demo" class="btn btn-soft blk-0">Demo scramble</button>
           </div>
           <button id="pz-solve" class="btn btn-primary btn-big">Solve it</button>
           <div id="pz-solution" hidden>
             <div class="current-move">
               <div id="pz-move-letter">–</div>
-              <div><div id="pz-move-desc">Ready</div><div id="pz-move-count" class="hint"></div></div>
+              <div><div id="pz-move-desc">Ready</div><div id="pz-move-count" class="hint hn-1"></div></div>
             </div>
             <div class="progress"><div id="pz-progress"></div></div>
             <div class="row center wrap">
-              <button id="pz-sol-back" class="btn btn-soft">← Back</button>
+              <button id="pz-sol-back" class="btn btn-soft blk-1">← Back</button>
               <button id="pz-sol-play" class="btn btn-primary">▶ Play</button>
-              <button id="pz-sol-next" class="btn btn-soft">Next →</button>
+              <button id="pz-sol-next" class="btn btn-soft blk-2">Next →</button>
             </div>
             <div id="pz-moves-list" class="moves-list"></div>
           </div>
@@ -155,8 +157,8 @@
   <!-- ============ TIMER ============ -->
   <section id="panel-timer" class="panel" role="tabpanel" aria-labelledby="tab-timer" hidden>
     <div class="card">
-      <h2>⏱ Speed timer</h2>
-      <div class="row wrap" style="margin-top:0">
+      <h2>Speed timer</h2>
+      <div class="row wrap rw-0" style="margin-top:0">
         <label class="scheme-label">Puzzle
           <select id="timer-puzzle" aria-label="Timer puzzle">
             <option value="3x3">3×3</option><option value="2x2">2×2</option>
@@ -167,18 +169,18 @@
           </select>
         </label>
         <label class="scheme-label"><input type="checkbox" id="timer-inspection"> 15s inspection</label>
-        <button id="timer-new-scramble" class="btn btn-soft">New scramble</button>
+        <button id="timer-new-scramble" class="btn btn-soft blk-3">New scramble</button>
       </div>
       <p id="timer-scramble" class="scramble-text"></p>
       <div id="timer-display" class="timer-display" role="button" tabindex="0"
            aria-label="Timer. Press and hold, release to start, tap to stop.">0.00</div>
-      <p class="hint center">Press and <strong>hold</strong> the timer (or Space) until it turns green,
+      <p class="hint center hn-2">Press and <strong>hold</strong> the timer (or Space) until it turns green,
         release to start, tap anywhere on it to stop.</p>
       <div class="stats" id="timer-stats"></div>
-      <div class="row wrap">
-        <button id="timer-copy" class="btn btn-soft">Copy history</button>
-        <button id="timer-clear" class="btn btn-soft">Delete all</button>
-        <span id="timer-note" class="hint"></span>
+      <div class="row wrap rw-1">
+        <button id="timer-copy" class="btn btn-soft blk-0">Copy history</button>
+        <button id="timer-clear" class="btn btn-soft blk-1">Delete all</button>
+        <span id="timer-note" class="hint hn-2"></span>
       </div>
       <div id="timer-history" class="timer-history"></div>
     </div>
@@ -187,23 +189,23 @@
   <!-- ============ PATTERNS ============ -->
   <section id="panel-patterns" class="panel" role="tabpanel" aria-labelledby="tab-patterns" hidden>
     <div class="card">
-      <h2>🎨 Patterns</h2>
-      <p class="hint">Tap a pattern to see it on the virtual 3×3. Algorithm patterns show the
+      <h2>Patterns</h2>
+      <p class="hint hn-0">Tap a pattern to see it on the virtual 3×3. Algorithm patterns show the
         moves — try them on your real cube from solved. Flag looks are painted designs to copy.</p>
       <h3>Classic patterns</h3>
       <div id="pattern-gallery" class="pattern-gallery"></div>
       <h3>Flag looks</h3>
       <div id="flag-gallery" class="pattern-gallery"></div>
       <h3>Create your own</h3>
-      <p class="hint">Paint the net, name it, save it on this device, then apply it any time.</p>
+      <p class="hint hn-1">Paint the net, name it, save it on this device, then apply it any time.</p>
       <div id="own-palette" class="palette"></div>
       <div id="own-net" class="paint-net"></div>
-      <div class="row wrap">
+      <div class="row wrap rw-2">
         <input id="own-name" type="text" placeholder="Pattern name" maxlength="40">
         <button id="own-save" class="btn btn-primary">Save pattern</button>
-        <button id="own-clear" class="btn btn-soft">Clear</button>
+        <button id="own-clear" class="btn btn-soft blk-2">Clear</button>
       </div>
-      <div id="own-list" class="row wrap"></div>
+      <div id="own-list" class="row wrap rw-0"></div>
       <div id="pattern-message" class="message" aria-live="polite"></div>
     </div>
   </section>
@@ -211,22 +213,22 @@
   <!-- ============ MORE / CUSTOMIZE ============ -->
   <section id="panel-more" class="panel" role="tabpanel" aria-labelledby="tab-more" hidden>
     <div class="card">
-      <h2>🎛 Customize your cube</h2>
+      <h2>Customize your cube</h2>
       <h3>Sticker shape</h3>
-      <div id="shape-picker" class="row wrap" role="radiogroup" aria-label="Sticker shape"></div>
+      <div id="shape-picker" class="row wrap rw-1" role="radiogroup" aria-label="Sticker shape"></div>
       <h3>Colour theme</h3>
-      <div id="theme-picker" class="row wrap" role="radiogroup" aria-label="Colour theme"></div>
+      <div id="theme-picker" class="row wrap rw-2" role="radiogroup" aria-label="Colour theme"></div>
       <h3>Background</h3>
-      <div id="bg-picker" class="row wrap" role="radiogroup" aria-label="Background"></div>
+      <div id="bg-picker" class="row wrap rw-0" role="radiogroup" aria-label="Background"></div>
       <canvas id="customize-preview" class="cube-canvas" width="520" height="420" aria-label="Customize preview"></canvas>
-      <p class="hint center">Your choices are saved on this device and used everywhere in the app.</p>
+      <p class="hint center hn-0">Your choices are saved on this device and used everywhere in the app.</p>
       <h3>About &amp; help</h3>
-      <div class="row wrap">
-        <button class="btn btn-soft" data-goto="help">How it works / twisted corner</button>
-        <button class="btn btn-soft" data-goto="learn">Lessons</button>
-        <a class="btn btn-soft" href="privacy.html">Privacy</a>
+      <div class="row wrap rw-1">
+        <button class="btn btn-soft blk-3" data-goto="help">How it works / twisted corner</button>
+        <button class="btn btn-soft blk-0" data-goto="learn">Lessons</button>
+        <a class="btn btn-soft blk-1" href="privacy.html">Privacy</a>
       </div>
-      <p class="hint">CubeSolve is free, works offline and has no ads or accounts.
+      <p class="hint hn-2">CubeSolve is free, works offline and has no ads or accounts.
         Automatic solvers: 3×3, 2×2, Pyraminx, Skewb, Ivy. Bigger and exotic puzzles
         are play-and-practise — no app truly solves a 9×9 from a photo.</p>
     </div>
@@ -236,31 +238,31 @@
     <div class="solve-grid">
       <div class="card">
         <h2>1 · Paint your cube</h2>
-        <p class="hint">Hold your cube with the <strong>white centre on top</strong> and the
+        <p class="hint hn-0">Hold your cube with the <strong>white centre on top</strong> and the
           <strong>green centre facing you</strong>. Pick a colour, then tap stickers to paint them.
           Centres never move, so they are already fixed for you.</p>
 
         <div id="palette" class="palette" role="radiogroup" aria-label="Colour palette"></div>
 
-        <div class="row wrap">
-          <button id="paint-mode-net" class="btn btn-soft" aria-pressed="true">Whole net</button>
-          <button id="paint-mode-face" class="btn btn-soft" aria-pressed="false">Face by face</button>
+        <div class="row wrap rw-2">
+          <button id="paint-mode-net" class="btn btn-soft blk-2" aria-pressed="true">Whole net</button>
+          <button id="paint-mode-face" class="btn btn-soft blk-3" aria-pressed="false">Face by face</button>
         </div>
         <div id="face-by-face" hidden>
           <div class="row center">
-            <button id="fbf-prev" class="btn btn-soft">← Previous</button>
+            <button id="fbf-prev" class="btn btn-soft blk-0">← Previous</button>
             <strong id="fbf-name"></strong>
-            <button id="fbf-next" class="btn btn-soft">Next →</button>
+            <button id="fbf-next" class="btn btn-soft blk-1">Next →</button>
           </div>
           <div id="fbf-grid" class="fbf-grid"></div>
-          <p class="hint center" id="fbf-hint"></p>
+          <p class="hint center hn-1" id="fbf-hint"></p>
         </div>
         <div id="paint-net" class="paint-net" aria-label="Cube net. Tap a sticker to paint it."></div>
 
-        <div class="row wrap">
-          <button id="btn-solved-fill" class="btn btn-soft">Fill solved</button>
-          <button id="btn-clear" class="btn btn-soft">Clear</button>
-          <button id="btn-demo" class="btn btn-soft">Demo scramble</button>
+        <div class="row wrap rw-0">
+          <button id="btn-solved-fill" class="btn btn-soft blk-2">Fill solved</button>
+          <button id="btn-clear" class="btn btn-soft blk-3">Clear</button>
+          <button id="btn-demo" class="btn btn-soft blk-0">Demo scramble</button>
           <label class="scheme-label">Colour scheme
             <select id="scheme-select" aria-label="Cube colour scheme">
               <option value="red-right">Red on right (most cubes)</option>
@@ -269,16 +271,16 @@
           </label>
         </div>
 
-        <div class="row wrap">
-          <button id="btn-scan" class="btn btn-soft">📷 Scan with camera</button>
-          <button id="btn-share" class="btn btn-soft">Copy share link</button>
-          <span id="share-note" class="hint"></span>
+        <div class="row wrap rw-1">
+          <button id="btn-scan" class="btn btn-soft blk-1">Scan with camera</button>
+          <button id="btn-share" class="btn btn-soft blk-2">Copy share link</button>
+          <span id="share-note" class="hint hn-1"></span>
         </div>
-        <form id="scramble-form" class="row">
+        <form id="scramble-form" class="row rw-1">
           <input id="scramble-input" type="text" placeholder="Or type a scramble, e.g. R U R' U' F2" autocomplete="off" spellcheck="false" aria-label="Scramble notation">
-          <button class="btn btn-soft" type="submit">Fill from scramble</button>
+          <button class="btn btn-soft blk-3" type="submit">Fill from scramble</button>
         </form>
-        <p class="hint">Keyboard: <code>1</code>–<code>6</code> or <code>W Y R O B G</code> paint the
+        <p class="hint hn-2">Keyboard: <code>1</code>–<code>6</code> or <code>W Y R O B G</code> paint the
           focused sticker and move on, arrow keys move between stickers, <code>Delete</code> erases.
           You can also tap stickers on the 3D cube, or drag across the net to paint.</p>
 
@@ -293,10 +295,10 @@
         <h2>2 · Follow the moves</h2>
         <div id="solution-empty">
           <canvas id="preview-canvas" class="cube-canvas" width="520" height="420" aria-label="Preview of your painted cube"></canvas>
-          <p class="hint center">This is your painted cube (white top, green front, red right).
+          <p class="hint center hn-2">This is your painted cube (white top, green front, red right).
             Drag to look around, tap a sticker to paint it. Press <strong>Solve my cube</strong>
             and the steps will appear here.</p>
-          <div class="row center"><button id="btn-preview-back" class="btn btn-soft">See the back</button></div>
+          <div class="row center"><button id="btn-preview-back" class="btn btn-soft blk-0">See the back</button></div>
         </div>
         <div id="solution-body" hidden>
           <p class="orientation">Keep holding the cube the same way the whole time:
@@ -306,20 +308,20 @@
             <div id="current-move-letter">–</div>
             <div>
               <div id="current-move-desc">Ready</div>
-              <div id="current-move-count" class="hint"></div>
+              <div id="current-move-count" class="hint hn-0"></div>
             </div>
           </div>
           <canvas id="solution-canvas" class="cube-canvas" width="520" height="420" aria-label="Solution playback cube"></canvas>
           <canvas id="solution-net" class="net-canvas" width="520" height="240" aria-label="Solution playback net view"></canvas>
           <div class="progress"><div id="progress-bar"></div></div>
           <div class="row center">
-            <button id="btn-back" class="btn btn-soft">← Back</button>
+            <button id="btn-back" class="btn btn-soft blk-1">← Back</button>
             <button id="btn-play" class="btn btn-primary">▶ Play</button>
-            <button id="btn-next" class="btn btn-soft">Next →</button>
-            <button id="btn-restart" class="btn btn-soft">Restart</button>
+            <button id="btn-next" class="btn btn-soft blk-2">Next →</button>
+            <button id="btn-restart" class="btn btn-soft blk-3">Restart</button>
           </div>
           <div id="moves-list" class="moves-list" aria-label="Solution moves"></div>
-          <div class="row wrap">
+          <div class="row wrap rw-2">
             <button id="btn-follow" class="btn btn-primary">Follow mode (big moves)</button>
             <label class="scheme-label">Play speed
               <select id="speed-select" aria-label="Playback speed">
@@ -329,13 +331,13 @@
                 <option value="420">Very fast</option>
               </select>
             </label>
-            <button id="btn-solution-back" class="btn btn-soft">See the back</button>
+            <button id="btn-solution-back" class="btn btn-soft blk-0">See the back</button>
           </div>
-          <div class="row wrap">
-            <button id="btn-copy" class="btn btn-soft">Copy solution</button>
-            <span id="copy-note" class="hint"></span>
+          <div class="row wrap rw-0">
+            <button id="btn-copy" class="btn btn-soft blk-1">Copy solution</button>
+            <span id="copy-note" class="hint hn-1"></span>
           </div>
-          <div id="solved-banner" class="message success" hidden>🎉 Solved! That is exactly what your real cube should look like now.</div>
+          <div id="solved-banner" class="message success" hidden>Solved! That is exactly what your real cube should look like now.</div>
         </div>
       </div>
     </div>
@@ -348,7 +350,7 @@
         <h2>Virtual cube</h2>
         <div id="size-picker" class="size-picker" role="radiogroup" aria-label="Cube size"></div>
       </div>
-      <p class="hint">Drag the cube to look around. Scramble it, then solve it yourself —
+      <p class="hint hn-2">Drag the cube to look around. Scramble it, then solve it yourself —
         the timer starts on your first move. Honest note: the automatic solver is for
         <strong>3×3</strong>; bigger cubes here are for play, scramble and practice.</p>
 
@@ -357,8 +359,8 @@
           <canvas id="play-canvas" class="cube-canvas big" width="640" height="560" aria-label="Virtual cube. Drag to rotate the view."></canvas>
           <canvas id="play-net" class="net-canvas" width="640" height="300" aria-label="Virtual cube net view" hidden></canvas>
           <div class="row center wrap">
-            <button id="btn-view" class="btn btn-soft">Show net view</button>
-            <button id="btn-view-reset" class="btn btn-soft">Reset view</button>
+            <button id="btn-view" class="btn btn-soft blk-2">Show net view</button>
+            <button id="btn-view-reset" class="btn btn-soft blk-3">Reset view</button>
           </div>
         </div>
         <div class="play-controls">
@@ -370,32 +372,32 @@
             <div><span id="stat-solves">0</span><label>solves</label></div>
           </div>
           <div id="play-message" class="message" aria-live="polite"></div>
-          <div class="row wrap">
+          <div class="row wrap rw-1">
             <button id="btn-scramble" class="btn btn-primary">Scramble</button>
-            <button id="btn-undo" class="btn btn-soft">Undo</button>
-            <button id="btn-reset" class="btn btn-soft">Reset</button>
+            <button id="btn-undo" class="btn btn-soft blk-0">Undo</button>
+            <button id="btn-reset" class="btn btn-soft blk-1">Reset</button>
           </div>
           <p id="scramble-text" class="scramble-text" hidden></p>
-          <div class="row wrap">
-            <button id="btn-play-solve" class="btn btn-soft">Solve this cube (2×2 / 3×3)</button>
-            <button id="btn-clear-stats" class="btn btn-soft">Clear stats</button>
+          <div class="row wrap rw-2">
+            <button id="btn-play-solve" class="btn btn-soft blk-2">Solve this cube (2×2 / 3×3)</button>
+            <button id="btn-clear-stats" class="btn btn-soft blk-3">Clear stats</button>
           </div>
           <div id="play-solution" hidden>
-            <p class="hint" id="play-solution-text"></p>
-            <div class="row wrap">
+            <p class="hint hn-0" id="play-solution-text"></p>
+            <div class="row wrap rw-0">
               <button id="btn-play-solution-next" class="btn btn-primary">Apply next move</button>
-              <button id="btn-play-solution-all" class="btn btn-soft">Apply all</button>
+              <button id="btn-play-solution-all" class="btn btn-soft blk-0">Apply all</button>
             </div>
           </div>
 
           <div id="gear-box" hidden>
             <h3>Gear turns (simplified)</h3>
-            <p class="hint">A real gear cube turns a face half-way while the middle slice
+            <p class="hint hn-1">A real gear cube turns a face half-way while the middle slice
               turns a quarter. These buttons copy that motion on the virtual cube.</p>
             <div id="gear-buttons" class="face-buttons"></div>
           </div>
           <h3>Turn a face</h3>
-          <div class="row wrap" role="radiogroup" aria-label="Turn direction">
+          <div class="row wrap rw-1" role="radiogroup" aria-label="Turn direction">
             <button class="btn btn-soft mod-btn" data-mod="" aria-checked="true">Clockwise</button>
             <button class="btn btn-soft mod-btn" data-mod="'" aria-checked="false">Counter ↺</button>
             <button class="btn btn-soft mod-btn" data-mod="2" aria-checked="false">Half turn 2</button>
@@ -404,14 +406,14 @@
             <select id="layer-select" aria-label="Which layer to turn"></select>
           </label>
           <div id="face-buttons" class="face-buttons"></div>
-          <p class="hint">Keyboard: U R F D L B (hold Shift for counter-clockwise).</p>
+          <p class="hint hn-2">Keyboard: U R F D L B (hold Shift for counter-clockwise).</p>
 
           <h3>Enter moves</h3>
-          <form id="notation-form" class="row">
+          <form id="notation-form" class="row rw-2">
             <input id="notation-input" type="text" placeholder="e.g. R U R' U'  ·  3Rw2  ·  x y" autocomplete="off" spellcheck="false">
-            <button class="btn btn-soft" type="submit">Apply</button>
+            <button class="btn btn-soft blk-1" type="submit">Apply</button>
           </form>
-          <p class="hint">Notation: face letters U R F D L B, <code>'</code> counter-clockwise,
+          <p class="hint hn-0">Notation: face letters U R F D L B, <code>'</code> counter-clockwise,
             <code>2</code> half turn, <code>3R</code> third layer, <code>Rw</code> wide turn,
             <code>M E S</code> middle slices, <code>x y z</code> whole-cube rotations.</p>
         </div>
@@ -423,8 +425,8 @@
   <!-- ============ LEARN ============ -->
   <section id="panel-learn" class="panel" role="tabpanel" aria-labelledby="tab-learn" hidden>
     <div class="card">
-      <h2>📚 Lessons — step by step</h2>
-      <div class="row wrap" style="margin-top:0">
+      <h2>Lessons — step by step</h2>
+      <div class="row wrap rw-2" style="margin-top:0">
         <label class="scheme-label">Lesson
           <select id="lesson-select" aria-label="Choose lesson"></select>
         </label>
@@ -432,11 +434,11 @@
       </div>
       <canvas id="lesson-canvas" class="cube-canvas" width="520" height="420" aria-label="Lesson cube"></canvas>
       <h3 id="lesson-title"></h3>
-      <p id="lesson-text" class="hint" style="font-size:1rem"></p>
+      <p id="lesson-text" class="hint hn-1" style="font-size:1rem"></p>
       <p id="lesson-alg" class="scramble-text" hidden></p>
       <div class="progress"><div id="lesson-bar"></div></div>
       <div class="row center">
-        <button id="lesson-prev" class="btn btn-soft">← Previous</button>
+        <button id="lesson-prev" class="btn btn-soft blk-2">← Previous</button>
         <button id="lesson-next" class="btn btn-primary">Next step →</button>
       </div>
     </div>
@@ -477,7 +479,7 @@
           <code>R2 U R U R' U' R' U' R' U R'</code> if the edges cycle the other way).
           Done — you solved a cube!</li>
       </ol>
-      <p class="hint">Stuck mid-lesson? Paint your cube in the solver tab and use Follow mode
+      <p class="hint hn-2">Stuck mid-lesson? Paint your cube in the solver tab and use Follow mode
         to rescue it, then try the lesson again. Everyone does this at first.</p>
 
       <h2>Notation in 30 seconds</h2>
@@ -496,7 +498,7 @@
       <p>Start from a solved cube and tap a pattern — it plays on the virtual 3×3 in
         the Play tab. Try them on your real cube too; doing the same moves again
         (or the inverse) brings it back.</p>
-      <div id="pattern-buttons" class="row wrap"></div>
+      <div id="pattern-buttons" class="row wrap rw-0"></div>
 
       <h2>Tips that actually help</h2>
       <ul>
@@ -506,7 +508,7 @@
           the grid, and always check the detected colours before confirming.</li>
         <li><strong>Centres are truth.</strong> They never move relative to each other, so
           they tell you which face is which on any scramble.</li>
-        <li><strong>Next level:</strong> once the beginner method feels easy, learn CFOP
+        <li><strong>Next step:</strong> once the beginner method feels easy, learn CFOP
           (cross, F2L, OLL, PLL) — that is how sub-20-second solves happen. The timer
           and average-of-5 in the Play tab track your progress.</li>
       </ul>
@@ -553,7 +555,7 @@
         solve by hand (reduction method) or with a pre-scrambled cube.</p>
 
       <h2>Install it as an app</h2>
-      <p>Android: tap <strong>⬇ Download APK</strong> at the top and install the file
+      <p>Android: tap <strong>Download APK</strong> at the top and install the file
         (allow “install from this source” if Android asks). Or tap <strong>Install app</strong>
         in Chrome, and in Safari use Share → “Add to Home Screen”. After the first load
         everything — solver included — works fully offline.</p>
@@ -568,7 +570,7 @@
 <div id="scan-modal" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="scan-title">
   <div class="overlay-card">
     <h2 id="scan-title">Scan your cube</h2>
-    <p id="scan-instruction" class="hint"></p>
+    <p id="scan-instruction" class="hint hn-0"></p>
     <div class="scan-stage">
       <video id="scan-video" playsinline muted></video>
       <div class="scan-grid" aria-hidden="true">
@@ -576,15 +578,15 @@
       </div>
       <div id="scan-detected" class="scan-detected" hidden></div>
     </div>
-    <p class="hint">Fill the grid with one face, in bright even light. After capturing,
+    <p class="hint hn-1">Fill the grid with one face, in bright even light. After capturing,
       tap any wrong sticker to cycle its colour — scanning is a helper, your eyes are the judge.
       Camera images never leave your device.</p>
     <div id="scan-message" class="message" aria-live="polite"></div>
     <div class="row center wrap">
       <button id="btn-scan-capture" class="btn btn-primary btn-big-inline">Capture face</button>
       <button id="btn-scan-confirm" class="btn btn-primary btn-big-inline" hidden>Looks right — next face</button>
-      <button id="btn-scan-retake" class="btn btn-soft" hidden>Retake</button>
-      <button id="btn-scan-cancel" class="btn btn-soft">Cancel scan</button>
+      <button id="btn-scan-retake" class="btn btn-soft blk-3" hidden>Retake</button>
+      <button id="btn-scan-cancel" class="btn btn-soft blk-0">Cancel scan</button>
     </div>
   </div>
 </div>
@@ -593,12 +595,12 @@
   <div class="follow-inner">
     <div class="follow-top">
       <span id="follow-count"></span>
-      <button id="btn-follow-close" class="btn btn-soft">✕ Close</button>
+      <button id="btn-follow-close" class="btn btn-soft blk-1">✕ Close</button>
     </div>
     <div id="follow-letter">–</div>
     <p id="follow-desc"></p>
     <canvas id="follow-canvas" class="cube-canvas" width="560" height="440" aria-label="Follow mode cube"></canvas>
-    <p class="hint center">White centre up · green centre front — never rotate the whole cube.</p>
+    <p class="hint center hn-0">White centre up · green centre front — never rotate the whole cube.</p>
     <div class="follow-controls">
       <button id="btn-follow-back" class="btn btn-soft follow-btn">← Back</button>
       <button id="btn-follow-next" class="btn btn-primary follow-btn">Next →</button>
@@ -633,5 +635,7 @@
 <script src="js/puzzles.js"></script>
 <script src="js/app.js"></script>
 <script src="js/upgrade.js"></script>
+<button type="button" class="theme-toggle" aria-label="Switch colour theme" title="Light / dark">◐ <span>Dark</span></button>
+<script>(function(){var b=document.querySelector('.theme-toggle');function s(){var d=document.documentElement.dataset.theme==='dark';b.querySelector('span').textContent=d?'Light':'Dark';b.setAttribute('aria-pressed',d?'true':'false');}s();b.addEventListener('click',function(){var d=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=d;try{localStorage.setItem('theme',d);}catch(e){}s();});})();</script>
 </body>
 </html>
