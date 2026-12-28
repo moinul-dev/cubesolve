@@ -423,3 +423,15 @@ body[data-bg="plain"] { background: #0b0f1a; }
   .puzzle-grid { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
   .btn { min-height: 44px; }
 }
+
+/* mobile-fix-batch3: header overlap, palette labels, bottom tabs at 320-390 */
+@media (max-width:720px){
+  .topbar{gap:8px;padding:10px 12px}
+  .brand{gap:8px;flex:none}
+  .brand img{width:34px;height:34px}
+  .brand-text{font-size:1.15rem;white-space:nowrap}
+  #download-apk-btn{padding:8px 11px;font-size:.85rem;white-space:nowrap}
+  .swatch{font-size:.54rem;letter-spacing:-.02em;padding:0 1px 3px}
+  .swatch .count{min-width:18px;height:18px;font-size:.58rem;top:-6px;right:-4px}
+  .tabs button{padding:12px 10px;font-size:.88rem}
+}
